@@ -28,6 +28,7 @@
 
             <button type="submit" class="btn">log in</button>
 
+            <p class="muted center"><a href="{{ route('password.request') }}">forgot password?</a></p>
             <p class="muted center">no account? <a href="{{ route('register') }}">make one</a></p>
         </form>
     </section>
