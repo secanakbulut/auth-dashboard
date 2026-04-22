@@ -13,6 +13,7 @@
         <div class="nav-right">
             @auth
                 <span class="muted">{{ auth()->user()->name }}</span>
+                <a href="{{ route('profile') }}">profile</a>
                 <form action="{{ route('logout') }}" method="POST" class="inline">
                     @csrf
                     <button type="submit" class="link">log out</button>
