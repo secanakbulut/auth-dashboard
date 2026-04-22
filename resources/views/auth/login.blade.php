@@ -7,6 +7,10 @@
         <h1>welcome back</h1>
         <p class="muted">log in to keep going.</p>
 
+        @if (session('status'))
+            <p class="muted">{{ session('status') }}</p>
+        @endif
+
         <form action="{{ route('login') }}" method="POST" class="form">
             @csrf
 

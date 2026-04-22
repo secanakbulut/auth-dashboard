@@ -10,6 +10,8 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
+use Illuminate\Validation\Rules\Password;
+use Illuminate\Validation\ValidationException;
 
 class PasswordResetController extends Controller
 {
@@ -65,7 +67,44 @@ class PasswordResetController extends Controller
 
     public function reset(Request $request)
     {
-        // wired up in a follow-up commit
-        return redirect()->route('login');
+        $data = $request->validate([
+            'token' => ['required', 'string'],
+            'email' => ['required', 'email'],
+            'password' => ['required', 'confirmed', Password::min(8)->mixedCase()->numbers()],
+        ]);
+
+        $email = strtolower($data['email']);
+
+        $row = DB::table('password_reset_tokens')->where('email', $email)->first();
+
+        if (!$row || !Hash::check($data['token'], $row->token)) {
+            throw ValidationException::withMessages([
+                'email' => 'that reset link is not valid.',
+            ]);
+        }
+
+        // 60 minute window. anything older we treat as expired.
+        if (Carbon::parse($row->created_at)->addMinutes(self::TOKEN_TTL_MINUTES)->isPast()) {
+            DB::table('password_reset_tokens')->where('email', $email)->delete();
+            throw ValidationException::withMessages([
+                'email' => 'that reset link has expired. ask for a new one.',
+            ]);
+        }
+
+        $user = User::where('email', $email)->first();
+        if (!$user) {
+            throw ValidationException::withMessages([
+                'email' => 'that reset link is not valid.',
+            ]);
+        }
+
+        $user->password = Hash::make($data['password']);
+        $user->setRememberToken(Str::random(60));
+        $user->save();
+
+        // burn the token so the same link can't be used twice
+        DB::table('password_reset_tokens')->where('email', $email)->delete();
+
+        return redirect()->route('login')->with('status', 'password updated. log in with the new one.');
     }
 }
