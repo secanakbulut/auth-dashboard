@@ -15,6 +15,7 @@ It also has a small math twist. The register form asks you to solve a basic arit
 ## What is included
 
 - Register, log in, log out, with a dashboard route protected by middleware
+- Forgot password flow with hashed reset tokens, 60 minute expiry, throttled at 5 per IP per hour
 - Math captcha on the register form to keep simple bots out
 - Number facts widget on the dashboard: prime check, factors, binary, hex, roman numerals
 - Default styling in plain CSS, no build step
@@ -55,7 +56,9 @@ Open `http://127.0.0.1:8000` and click sign up.
 ## Where to look in the code
 
 - `app/Http/Controllers/AuthController.php` register, login and logout flow
+- `app/Http/Controllers/PasswordResetController.php` forgot and reset password flow
 - `app/Http/Controllers/DashboardController.php` the dashboard view data
+- `app/Mail/PasswordResetMail.php` the reset email
 - `app/Support/MathCaptcha.php` the math captcha generator and checker
 - `app/Support/NumberInsights.php` the number facts logic
 - `routes/web.php` all routes in one place
