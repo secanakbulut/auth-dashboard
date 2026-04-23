@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\LoginLog;
 use App\Models\User;
 use App\Support\MathCaptcha;
 use Illuminate\Http\Request;
@@ -36,6 +37,15 @@ class AuthController extends Controller
 
         if (!Auth::attempt($data, $request->boolean('remember'))) {
             RateLimiter::hit($key, 60);
+
+            LoginLog::create([
+                'user_id' => null,
+                'email' => strtolower($data['email']),
+                'ip' => $request->ip(),
+                'user_agent' => substr((string) $request->userAgent(), 0, 500),
+                'succeeded' => false,
+            ]);
+
             throw ValidationException::withMessages([
                 'email' => 'Email or password is wrong.',
             ]);
@@ -43,6 +53,14 @@ class AuthController extends Controller
 
         RateLimiter::clear($key);
         $request->session()->regenerate();
+
+        LoginLog::create([
+            'user_id' => Auth::id(),
+            'email' => strtolower($data['email']),
+            'ip' => $request->ip(),
+            'user_agent' => substr((string) $request->userAgent(), 0, 500),
+            'succeeded' => true,
+        ]);
 
         return redirect()->intended('/dashboard');
     }
