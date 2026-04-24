@@ -75,6 +75,8 @@ class AuthController extends Controller
             'password' => Hash::make($data['password']),
         ]);
 
+        $user->sendEmailVerificationNotification();
+
         Auth::login($user);
         $request->session()->regenerate();
 
