@@ -21,6 +21,12 @@
                         <span class="muted">{{ $row->user_agent ?? 'unknown device' }}</span>
                         <span class="muted">last active {{ \Carbon\Carbon::createFromTimestamp($row->last_activity)->diffForHumans() }}</span>
                     </div>
+                    @if($row->id !== $currentId)
+                        <form action="{{ route('sessions.revoke', $row->id) }}" method="POST" class="inline">
+                            @csrf
+                            <button type="submit" class="btn-small">sign out</button>
+                        </form>
+                    @endif
                 </li>
             @endforeach
         </ul>

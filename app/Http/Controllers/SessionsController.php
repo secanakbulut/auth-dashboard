@@ -22,4 +22,21 @@ class SessionsController extends Controller
             'currentId' => $currentId,
         ]);
     }
+
+    public function revoke(Request $request, string $id)
+    {
+        $userId = $request->user()->id;
+        $currentId = $request->session()->getId();
+
+        if ($id === $currentId) {
+            return back()->with('status', 'that is this device. log out instead.');
+        }
+
+        DB::table('sessions')
+            ->where('id', $id)
+            ->where('user_id', $userId)
+            ->delete();
+
+        return back()->with('status', 'session signed out.');
+    }
 }

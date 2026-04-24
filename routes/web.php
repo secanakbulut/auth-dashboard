@@ -22,4 +22,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
     Route::get('/settings/sessions', [SessionsController::class, 'index'])->name('sessions.index');
+    Route::post('/settings/sessions/{id}/revoke', [SessionsController::class, 'revoke'])
+        ->where('id', '[a-zA-Z0-9]+')
+        ->name('sessions.revoke');
 });
