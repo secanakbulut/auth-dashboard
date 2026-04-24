@@ -45,5 +45,25 @@
                 @endif
             </ul>
         </section>
+
+        <section class="logins-card">
+            <header>
+                <h2>recent logins</h2>
+                <p class="muted">last five successful sign ins on this account.</p>
+            </header>
+
+            @if($recentLogins->isEmpty())
+                <p class="muted small">nothing here yet, this is your first one.</p>
+            @else
+                <ul class="logins">
+                    @foreach($recentLogins as $log)
+                        <li>
+                            <span class="logins-when">{{ $log['when']->diffForHumans() }}</span>
+                            <span class="logins-meta">{{ $log['agent'] }} &middot; {{ $log['ip'] }}</span>
+                        </li>
+                    @endforeach
+                </ul>
+            @endif
+        </section>
     </section>
 @endsection
