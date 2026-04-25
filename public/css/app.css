@@ -213,7 +213,7 @@ a:hover { text-decoration: underline; }
 
 .grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
     gap: 12px;
     margin: 24px 0;
 }
@@ -285,6 +285,54 @@ a:hover { text-decoration: underline; }
     font-weight: 600;
     word-break: break-all;
     text-align: right;
+}
+
+.ok {
+    color: #8de0a3;
+    background: rgba(110, 200, 130, 0.08);
+    border: 1px solid rgba(110, 200, 130, 0.25);
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 13px;
+    margin: 16px 0 0;
+}
+
+.tile-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+}
+
+.email-text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-weight: 500;
+    font-size: 14px;
+}
+
+.badge {
+    font-size: 10px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.ok-badge {
+    background: rgba(110, 200, 130, 0.15);
+    color: #8de0a3;
+    border: 1px solid rgba(110, 200, 130, 0.3);
+}
+
+.warn-badge {
+    background: rgba(255, 138, 61, 0.15);
+    color: var(--accent);
+    border: 1px solid rgba(255, 138, 61, 0.3);
 }
 
 @media (max-width: 600px) {

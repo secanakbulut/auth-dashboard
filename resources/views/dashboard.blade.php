@@ -9,6 +9,10 @@
             <p class="muted">good to see you. quick look at things.</p>
         </header>
 
+        @if(session('verified'))
+            <p class="ok">email verified. you are all set.</p>
+        @endif
+
         <div class="grid">
             <div class="tile">
                 <span class="tile-label">your account id</span>
@@ -21,6 +25,17 @@
             <div class="tile">
                 <span class="tile-label">today</span>
                 <span class="tile-value">{{ date('d M Y') }}</span>
+            </div>
+            <div class="tile">
+                <span class="tile-label">email</span>
+                <span class="tile-value tile-row">
+                    <span class="email-text">{{ $user->email }}</span>
+                    @if($user->hasVerifiedEmail())
+                        <span class="badge ok-badge">verified</span>
+                    @else
+                        <span class="badge warn-badge">unverified</span>
+                    @endif
+                </span>
             </div>
         </div>
 
