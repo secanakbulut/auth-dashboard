@@ -307,6 +307,24 @@ a:hover { text-decoration: underline; }
     gap: 16px;
 }
 
+.session-row.is-current {
+    border-color: var(--accent);
+}
+
+.tag {
+    display: inline-block;
+    background: var(--accent);
+    color: #1a1a1a;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-left: 6px;
+    vertical-align: middle;
+}
+
 .session-meta {
     display: flex;
     flex-direction: column;

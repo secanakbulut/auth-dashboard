@@ -15,13 +15,16 @@
 
         <ul class="session-list">
             @foreach($sessions as $row)
-                <li class="session-row">
+                @php($isCurrent = $row->id === $currentId)
+                <li class="session-row {{ $isCurrent ? 'is-current' : '' }}">
                     <div class="session-meta">
-                        <strong>{{ $row->ip_address ?? 'unknown ip' }}</strong>
-                        <span class="muted">{{ $row->user_agent ?? 'unknown device' }}</span>
-                        <span class="muted">last active {{ \Carbon\Carbon::createFromTimestamp($row->last_activity)->diffForHumans() }}</span>
+                        <strong>
+                            {{ \App\Support\UserAgent::describe($row->user_agent) }}
+                            @if($isCurrent) <span class="tag">this device</span> @endif
+                        </strong>
+                        <span class="muted">{{ $row->ip_address ?? 'unknown ip' }} · last active {{ \Carbon\Carbon::createFromTimestamp($row->last_activity)->diffForHumans() }}</span>
                     </div>
-                    @if($row->id !== $currentId)
+                    @if(!$isCurrent)
                         <form action="{{ route('sessions.revoke', $row->id) }}" method="POST" class="inline">
                             @csrf
                             <button type="submit" class="btn-small">sign out</button>
