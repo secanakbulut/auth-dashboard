@@ -8,6 +8,24 @@
     --accent: #ffb347;
     --accent-2: #ff8a3d;
     --err: #ff6a6a;
+    --glow-1: rgba(255, 138, 61, 0.15);
+    --glow-2: rgba(80, 120, 255, 0.10);
+    --btn-text: #1a1a1a;
+}
+
+:root[data-theme="light"] {
+    --bg: #faf7f2;
+    --surface: #ffffff;
+    --surface-2: #f3efe8;
+    --line: #e2ddd2;
+    --text: #1c1f26;
+    --muted: #6a7185;
+    --accent: #c9601c;
+    --accent-2: #a84a14;
+    --err: #c8302e;
+    --glow-1: rgba(201, 96, 28, 0.10);
+    --glow-2: rgba(80, 120, 255, 0.06);
+    --btn-text: #ffffff;
 }
 
 * { box-sizing: border-box; }
@@ -18,8 +36,8 @@ html, body {
     font-family: "Inter", "SF Pro Display", system-ui, -apple-system, sans-serif;
     color: var(--text);
     background:
-        radial-gradient(1200px 600px at 80% -10%, rgba(255, 138, 61, 0.15), transparent 60%),
-        radial-gradient(900px 500px at -10% 110%, rgba(80, 120, 255, 0.10), transparent 55%),
+        radial-gradient(1200px 600px at 80% -10%, var(--glow-1), transparent 60%),
+        radial-gradient(900px 500px at -10% 110%, var(--glow-2), transparent 55%),
         var(--bg);
     min-height: 100vh;
 }
@@ -79,7 +97,7 @@ a:hover { text-decoration: underline; }
 
 .btn {
     background: linear-gradient(135deg, var(--accent), var(--accent-2));
-    color: #1a1a1a;
+    color: var(--btn-text);
     padding: 12px 18px;
     border-radius: 12px;
     font-weight: 700;
