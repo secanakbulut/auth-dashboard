@@ -60,6 +60,12 @@ a:hover { text-decoration: underline; }
     font-size: 18px;
 }
 
+.nav-left {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+}
+
 .nav-right {
     display: flex;
     gap: 16px;
