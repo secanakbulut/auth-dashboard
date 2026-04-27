@@ -1,6 +1,12 @@
 # auth dashboard
 
-![](docs/screenshot.png)
+<p align="center">
+  <img src="docs/screenshot.png" width="48%"/>
+  <img src="docs/screenshot-2.png" width="48%"/>
+</p>
+<p align="center">
+  <img src="docs/screenshot-3.png" width="60%"/>
+</p>
 
 A small Laravel starter that handles the boring part of every web app: register, log in, get to a dashboard. Built it to be a clean base I can drop into a project when I do not want to wire authentication from scratch again.
 
