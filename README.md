@@ -1,5 +1,7 @@
 # auth dashboard
 
+![](docs/screenshot.png)
+
 A small Laravel starter that handles the boring part of every web app: register, log in, get to a dashboard. Built it to be a clean base I can drop into a project when I do not want to wire authentication from scratch again.
 
 It also has a small math twist. The register form asks you to solve a basic arithmetic question instead of a usual captcha, and the dashboard runs your account id through a number facts widget. Both are optional touches that can be removed in a few minutes if you do not want them.
