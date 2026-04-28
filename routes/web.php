@@ -6,6 +6,7 @@ use App\Http\Controllers\HealthController;
 use App\Http\Controllers\PasswordResetController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\SessionsController;
+use App\Http\Controllers\SettingsController;
 use App\Http\Controllers\VerificationController;
 use Illuminate\Support\Facades\Route;
 
@@ -56,6 +57,12 @@ Route::middleware('auth')->group(function () {
     Route::post('/settings/sessions/{id}/revoke', [SessionsController::class, 'revoke'])
         ->where('id', '[a-zA-Z0-9]+')
         ->name('sessions.revoke');
+
+    Route::get('/settings/data', [SettingsController::class, 'data'])->name('settings.data');
+    Route::get('/settings/data/export', [SettingsController::class, 'export'])->name('settings.export');
+    Route::post('/settings/account/delete', [SettingsController::class, 'deleteAccount'])
+        ->middleware('throttle:5,1')
+        ->name('settings.delete');
 });
 
 Route::view('/terms', 'legal.terms')->name('terms');

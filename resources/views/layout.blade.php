@@ -40,6 +40,7 @@
                 @endif
                 <a href="{{ route('profile') }}">profile</a>
                 <a href="{{ route('sessions.index') }}">sessions</a>
+                <a href="{{ route('settings.data') }}">your data</a>
                 <form action="{{ route('logout') }}" method="POST" class="inline">
                     @csrf
                     <button type="submit" class="link">log out</button>
@@ -52,6 +53,9 @@
     </nav>
 
     <main class="container">
+        @if(session('flash'))
+            <div class="flash">{{ session('flash') }}</div>
+        @endif
         @yield('content')
     </main>
 
