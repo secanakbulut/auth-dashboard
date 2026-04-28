@@ -39,6 +39,7 @@
                     <a href="{{ route('verification.notice') }}" class="badge warn-badge">verify email</a>
                 @endif
                 <a href="{{ route('profile') }}">profile</a>
+                <a href="{{ route('sessions.index') }}">sessions</a>
                 <form action="{{ route('logout') }}" method="POST" class="inline">
                     @csrf
                     <button type="submit" class="link">log out</button>
