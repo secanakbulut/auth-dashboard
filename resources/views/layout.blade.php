@@ -27,5 +27,16 @@
     <main class="container">
         @yield('content')
     </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <span>&copy; {{ date('Y') }} Secan A.</span>
+            <span class="footer-links">
+                <a href="{{ route('terms') }}">terms</a>
+                <a href="{{ route('privacy') }}">privacy</a>
+                <a href="{{ route('imprint') }}">imprint</a>
+            </span>
+        </div>
+    </footer>
 </body>
 </html>
