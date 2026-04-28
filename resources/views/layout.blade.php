@@ -35,6 +35,9 @@
         <div class="nav-right">
             @auth
                 <span class="muted">{{ auth()->user()->name }}</span>
+                @if(! auth()->user()->hasVerifiedEmail())
+                    <a href="{{ route('verification.notice') }}" class="badge warn-badge">verify email</a>
+                @endif
                 <a href="{{ route('profile') }}">profile</a>
                 <form action="{{ route('logout') }}" method="POST" class="inline">
                     @csrf
